@@ -1,0 +1,643 @@
+.countdown-section {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    #800000 0%,
+    #5a0000 25%,
+    #000000 50%,
+    #2c0c0c 75%,
+    #800000 100%
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 10s ease infinite;
+  color: #ffd700;
+  position: relative;
+  overflow: hidden;
+  padding: 30px;
+  z-index: 1;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.countdown-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.countdown-title {
+  font-size: clamp(1.8rem, 6vw, 4rem);
+  margin-top: 60px;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(45deg, #ffd700, #ffa500, #ffec8b, #ffffff);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textShine 3s ease-in-out infinite;
+  font-weight: 900;
+  text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  line-height: 1.2;
+  padding: 0 15px;
+}
+
+@keyframes textShine {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.countdown-subtitle {
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  color: #ffffff;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+  padding: 0 15px;
+  line-height: 1.4;
+}
+
+.countdown-timer {
+  margin: 1.8rem 0;
+  width: 100%;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  max-width: 700px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.countdown-box {
+  background: rgba(255, 215, 0, 0.15);
+  padding: 2rem;
+  border: 0.5px solid #ffd700;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+}
+
+.countdown-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transition: 0.5s;
+}
+
+.countdown-box:hover::before {
+  left: 100%;
+}
+
+.countdown-number {
+  font-size: clamp(1.8rem, 7vw, 3rem);
+  font-weight: 700;
+  color: #ffd700;
+  margin-bottom: 0.3rem;
+  text-shadow: 0 2px 20px rgba(255, 215, 0, 0.5);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.countdown-label {
+  font-size: clamp(0.7rem, 2.5vw, 0.9rem);
+  color: #ffffff;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.9;
+}
+
+.sub-message {
+  font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+  color: #ffffff;
+  opacity: 0.9;
+  line-height: 1.4;
+}
+
+/* Progress Bar */
+.progress-container {
+  max-width: 500px;
+  margin: 1.5rem auto;
+  padding: 0 15px;
+  width: 100%;
+}
+
+.progress-text {
+  color: #ffffff;
+  opacity: 0.7;
+  font-size: clamp(0.8rem, 2.5vw, 1rem);
+  margin-top: 0.5rem;
+}
+
+/* Button Styles */
+.button-container {
+  margin: 1.5rem 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 15px;
+}
+
+.birthday-button {
+  padding: 10px;
+  padding-left: 40px;
+  padding-right: 40px;
+  font-size: clamp(1rem, 3vw, 1.1rem);
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  min-width: min(280px, 80vw);
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.birthday-button.unlocked {
+  background: linear-gradient(45deg, #ffd700, #ffa500, #ffd700);
+  background-size: 200% 200%;
+  animation: buttonGlow 2s ease-in-out infinite;
+  color: #600000;
+}
+
+@keyframes buttonGlow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.birthday-button.locked {
+  background: rgba(255, 255, 255, 0.1);
+  color: #cccccc;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  cursor: not-allowed;
+  backdrop-filter: blur(10px);
+}
+
+.unlock-info {
+  color: #ffffff;
+  opacity: 0.7;
+  margin-top: 1rem;
+  font-size: clamp(0.8rem, 2.5vw, 1rem);
+  text-align: center;
+  line-height: 1.4;
+  padding: 0 10px;
+}
+
+/* ===== BACKGROUND ANIMATIONS ===== */
+.animated-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Floating Hearts */
+.floating-hearts {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.heart {
+  position: absolute;
+  font-size: clamp(14px, 3vw, 20px);
+  opacity: 0.8;
+  filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.5));
+}
+
+/* Floating Balloons */
+.floating-balloons {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.balloon {
+  position: absolute;
+  font-size: clamp(24px, 5vw, 40px);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+  z-index: 1;
+}
+
+.balloon-string {
+  position: absolute;
+  width: 2px;
+  background: linear-gradient(to bottom, #ffffff, transparent);
+  transform-origin: top center;
+}
+
+/* Floating Stars */
+.floating-stars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.star {
+  position: absolute;
+  font-size: clamp(14px, 3vw, 20px);
+  opacity: 0.8;
+  filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.5));
+}
+
+/* Background Flags as Element */
+.backgroundFlags {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.flagsImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.7; /* Adjust opacity as needed */
+  filter: blur(7px);
+}
+
+/* Footer */
+.countdown-footer {
+  margin-top: 5rem;
+  color: #ffffff;
+  opacity: 0.7;
+  font-size: clamp(0.9rem, 2vw, 0.7rem);
+  text-align: center;
+  padding: 0 15px;
+  line-height: 1.4;
+}
+/* ===== IMPROVED MOBILE RESPONSIVE STYLES ===== */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .countdown-section {
+    padding: 20px;
+  }
+  
+  .countdown-title {
+    margin-top: 40px;
+    font-size: clamp(1.6rem, 5vw, 3rem);
+  }
+  
+  .countdown-subtitle {
+    font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+    margin-bottom: 1.5rem;
+  }
+  
+  .countdown-grid {
+    max-width: 550px;
+    gap: 0.8rem;
+  }
+  
+  .countdown-box {
+    padding: 1.2rem 0.8rem;
+    min-height: 100px;
+  }
+  
+  .countdown-number {
+    font-size: clamp(1.5rem, 6vw, 2.5rem);
+  }
+}
+
+/* Small Tablets and Large Phones */
+@media (max-width: 768px) {
+  .countdown-section {
+    padding: 15px;
+    padding-top: 30px;
+    justify-content: flex-start;
+  }
+  
+  .countdown-title {
+    margin-top: 25px;
+    font-size: clamp(1.4rem, 4.5vw, 2.5rem);
+    margin-bottom: 0.3rem;
+  }
+  
+  .countdown-subtitle {
+    font-size: clamp(0.8rem, 2.2vw, 1rem);
+    margin-bottom: 1rem;
+  }
+  
+  .countdown-timer {
+    margin: 1rem 0;
+  }
+  
+  .countdown-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+    max-width: 400px;
+    padding: 0 10px;
+  }
+  
+  .countdown-box {
+    padding: 1rem 0.5rem;
+    min-height: 85px;
+    border-radius: 12px;
+  }
+  
+  .countdown-number {
+    font-size: clamp(1.3rem, 5vw, 2rem);
+    margin-bottom: 0.2rem;
+  }
+  
+  .countdown-label {
+    font-size: clamp(0.6rem, 2vw, 0.8rem);
+    letter-spacing: 0.5px;
+  }
+  
+  .progress-container {
+    margin: 0.8rem auto;
+  }
+  
+  .progress-text {
+    font-size: clamp(0.7rem, 2vw, 0.9rem);
+  }
+  
+  .button-container {
+    margin: 0.8rem 0;
+  }
+  
+  .birthday-button {
+    padding: 10px 25px;
+    font-size: clamp(0.9rem, 2.5vw, 1rem);
+    min-width: 220px;
+  }
+  
+  .unlock-info {
+    font-size: clamp(0.7rem, 2vw, 0.8rem);
+    margin-top: 0.8rem;
+  }
+  
+  .countdown-footer {
+    margin-top: 2rem;
+    font-size: clamp(0.7rem, 1.8vw, 0.8rem);
+  }
+}
+
+/* Mobile Phones */
+@media (max-width: 480px) {
+  .countdown-section {
+    padding: 10px;
+    padding-top: 20px;
+    min-height: 100vh;
+  }
+  
+  .countdown-title {
+    margin-top: 15px;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    margin-bottom: 0.5rem;
+    padding: 0 10px;
+  }
+  
+  .countdown-subtitle {
+    font-size: clamp(0.75rem, 2vw, 0.9rem);
+    margin-bottom: 3rem;
+    padding: 0 10px;
+  }
+  
+  .countdown-timer {
+    margin: 0.8rem 0;
+  }
+  
+  .countdown-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+    max-width: 320px;
+    padding: 0 5px;
+  }
+  
+  .countdown-box {
+    padding: 0.4rem 0.2rem;
+    min-height: 100px;
+    border-radius: 15px;
+  }
+  
+  .countdown-number {
+    font-size: clamp(1.5rem, 4vw, 1.8rem);
+    margin-bottom: 0.1rem;
+  }
+  
+  .countdown-label {
+    font-size: clamp(0.55rem, 1.8vw, 0.7rem);
+    letter-spacing: 0.3px;
+  }
+  
+  .progress-container {
+    margin: 0.6rem auto;
+    padding: 0 10px;
+  }
+  
+  .progress-text {
+    font-size: clamp(0.65rem, 1.8vw, 0.8rem);
+  }
+  
+  .button-container {
+    margin: 0.6rem 0;
+    padding: 0 10px;
+  }
+  
+  .birthday-button {
+    padding: 8px 20px;
+    font-size: clamp(0.8rem, 2.2vw, 0.9rem);
+    min-width: 200px;
+  }
+  
+  .unlock-info {
+    font-size: clamp(0.65rem, 1.8vw, 0.75rem);
+    margin-top: 0.6rem;
+    padding: 0 5px;
+  }
+  
+  .countdown-footer {
+    margin-top: 5rem;
+    font-size: clamp(0.65rem, 1.6vw, 0.75rem);
+    padding: 0 10px;
+  }
+  
+  /* Floating elements size adjustment for mobile */
+  .heart {
+    font-size: 10px;
+  
+  }
+  
+  .balloon {
+    font-size: 16px;
+  }
+  
+  .star {
+    font-size: 10px;
+  }
+}
+
+/* Very Small Phones */
+@media (max-width: 360px) {
+  .countdown-section {
+    padding: 8px;
+    padding-top: 15px;
+  }
+  
+  .countdown-title {
+    margin-top: 10px;
+    font-size: clamp(1.1rem, 3.5vw, 1.8rem);
+  }
+  
+  .countdown-grid {
+    gap: 0.5rem;
+    max-width: 280px;
+  }
+  
+  .countdown-box {
+    padding: 0.6rem 0.2rem;
+    min-height: 65px;
+  }
+  
+  .countdown-number {
+    font-size: clamp(1rem, 3.5vw, 1.6rem);
+  }
+  
+  .countdown-label {
+    font-size: clamp(0.5rem, 1.6vw, 0.65rem);
+  }
+  
+  .birthday-button {
+    min-width: 180px;
+    padding: 7px 18px;
+    font-size: clamp(0.75rem, 2vw, 0.85rem);
+  }
+  
+  .countdown-footer {
+    margin-top: 1rem;
+  }
+}
+
+/* Landscape Mode for Mobile */
+@media (max-height: 600px) and (orientation: landscape) {
+  .countdown-section {
+    padding-top: 15px;
+    padding-bottom: 15px;
+    min-height: auto;
+    justify-content: flex-start;
+  }
+  
+  .countdown-title {
+    margin-top: 10px;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    margin-bottom: 0.1rem;
+  }
+  
+  .countdown-subtitle {
+    font-size: clamp(0.7rem, 1.8vw, 0.8rem);
+    margin-bottom: 0.3rem;
+  }
+  
+  .countdown-grid {
+    max-width: 400px;
+    gap: 0.4rem;
+  }
+  
+  .countdown-box {
+    padding: 0.5rem 0.2rem;
+    min-height: 55px;
+  }
+  
+  .countdown-number {
+    font-size: clamp(0.9rem, 3vw, 1.3rem);
+  }
+  
+  .countdown-label {
+    font-size: clamp(0.5rem, 1.5vw, 0.6rem);
+  }
+  
+  .button-container {
+    margin: 0.3rem 0;
+  }
+  
+  .birthday-button {
+    padding: 6px 15px;
+    min-width: 160px;
+    font-size: clamp(0.7rem, 1.8vw, 0.8rem);
+  }
+  
+  .countdown-footer {
+    margin-top: 0.8rem;
+  }
+}
+
+/* Fix viewport issues */
+@viewport {
+  width: device-width;
+  zoom: 1.0;
+}
+
+/* Ensure proper scaling */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Prevent horizontal scrolling */
+body {
+  overflow-x: hidden;
+}

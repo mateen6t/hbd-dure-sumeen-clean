@@ -1,0 +1,365 @@
+.birthday-wish-container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    #800000 0%,
+    #5a0000 25%,
+    #000000 50%,
+    #2c0c0c 75%,
+    #800000 100%
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 10s ease infinite;
+  color: #ffd700;
+  position: relative;
+  overflow: hidden;
+  padding: 30px;
+  z-index: 1;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.birthday-message {
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  margin-top: 20px;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(45deg, #ffd700, #ffa500, #ffec8b, #ffffff);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textShine 3s ease-in-out infinite;
+  font-weight: 900;
+  word-spacing: 10px;
+  text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  line-height: 1.5;
+  padding: 0 15px;
+  margin-bottom: 0%;
+  z-index: 99;
+}
+
+@keyframes textShine {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.WishSubtitle {
+  font-size: clamp(1rem, 3vw, 1rem);
+  color: #ffffff;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+  padding: 0 15px;
+  margin-top: 0%;
+  z-index: 99;
+}
+
+/* Button Styles */
+.next-button-container {
+  margin: 1.5rem 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.next-button {
+  padding: 10px;
+  padding-left: 30px;
+  padding-right: 30px;
+  font-size: clamp(1rem, 3vw, 1rem);
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  min-width: min(220px, 80vw);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 99;
+}
+
+.next-button.unlocked {
+  background: linear-gradient(45deg, #ffd700, #ffa500, #ffd700);
+  background-size: 100% 100%;
+  animation: buttonGlow 2s ease-in-out infinite;
+  color: #600000;
+}
+
+@keyframes buttonGlow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Background Flags as Element */
+.background-flags {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.flags-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.5; /* Adjust opacity as needed */
+  filter: blur(px);
+}
+
+/* Birthday Paragraph Box - Fixed Height Always */
+.birthday-paragraph-box {
+  background: rgba(255, 217, 0, 0.096);
+  backdrop-filter: blur(10px);
+  border: 0.01em solid #ffd90070;
+  border-radius: 30px;
+  padding: 20px;
+  padding-right: 5px;
+  max-width: 850px;
+  width: 90%;
+  height: 400px; /* Fixed height - never changes */
+  margin: 15px auto;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+  z-index: 99;
+  position: relative;
+  overflow: hidden; /* Important for scroll */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scrollable content area */
+.message-content {
+  flex: 1;
+  overflow-y: auto; /* Enable vertical scroll */
+  padding-right: 5px;
+  text-align: left;
+}
+
+/* Custom scrollbar for webkit browsers */
+.message-content::-webkit-scrollbar {
+  width: 5px;
+  
+}
+
+.message-content::-webkit-scrollbar-track {
+  background: rgba(255, 215, 0, 0.1);
+  border-radius: 10px;
+}
+
+.message-content::-webkit-scrollbar-thumb {
+  background: rgba(255, 215, 0, 0.5);
+  border-radius: 10px;
+}
+
+.message-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 215, 0, 0.7);
+}
+
+.birthday-paragraph-box p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 100;
+  word-spacing: 2px;
+  line-height: 1.7;
+  z-index: 99;
+}
+
+/* Typing animation styles */
+.typing-container {
+  height: 100%;
+}
+
+.typed-text {
+  color: #ffffff;
+  font-size: 17px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  margin: 0;
+  font-weight: 100;
+  text-align: justify;
+  text-justify: inter-word; /* Words ke beech evenly space karega */
+  word-spacing: normal; /* Default word spacing */
+  hyphens: manual; /* Auto hyphenation band karega */
+  padding-right: 15px;
+}
+
+.typing-cursor {
+  animation: blink 1s infinite;
+  color: #ffd700;
+  font-weight: bold;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Message header fixed at top */
+.message-content h4 {
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+  top: 0;
+
+  margin-top: 0;
+  z-index: 2;
+}
+
+/* Overlay layer - fixed position with same height */
+.reveal-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 400px; /* Same fixed height as box */
+  background: linear-gradient(45deg, #ffd700, #ffa500, #ffec8b, #ffffff);
+  background-size: 200% 200%;
+  animation: boxShine 3s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 30px;
+  z-index: 10;
+  transition: opacity 0.6s ease;
+}
+
+@keyframes boxShine {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.reveal-text {
+  color: #111;
+  font-weight: bold;
+  font-size: 30px;
+  padding: 10px 20px;
+  border-radius: 30px;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.322);
+}
+
+/* Mobile Responsive - Fixed Height for All Screens */
+@media (max-width: 768px) {
+  .birthday-paragraph-box {
+    height: 500px; /* Fixed but slightly smaller for mobile */
+    width: 95%;
+    padding: 15px;
+    margin: 15px auto;
+  }
+  
+  .reveal-layer {
+    height: 500px; /* Same as box */
+  }
+  .message-content {
+  flex: 1;
+  overflow-y: auto; /* Enable vertical scroll */
+  padding-right: 8px;
+  margin-right: -8px;
+  text-align: left;
+  font-weight: 100;
+}
+.message-content::-webkit-scrollbar {
+  width: 4px;
+  
+}
+  .message-content h4 {
+    font-size: 1rem;
+    padding: 5px;
+    font-weight: 300;
+  }
+  
+  .typed-text {
+    font-size: 14px;
+    line-height: 1;
+    font-weight: 100;
+    -webkit-text-size-adjust: 100%; /* Prevent auto bold */
+  }
+  
+  .reveal-text {
+    font-size: 24px;
+    padding: 8px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .birthday-paragraph-box {
+    height: 450px; /* Fixed for small mobile */
+    padding: 12px;
+  }
+  
+  .reveal-layer {
+    height: 450px; /* Same as box */
+  }
+  
+  .message-content h4 {
+    font-size: 1rem;
+  }
+  
+  .typed-text {
+    font-size: 14px;
+    line-height: 1;
+
+  }
+  
+  .reveal-text {
+    font-size: 20px;
+  }
+}
+
+/* For very small screens */
+@media (max-width: 320px) {
+  .birthday-paragraph-box {
+    height: 280px; /* Fixed for very small screens */
+  }
+  
+  .reveal-layer {
+    height: 280px; /* Same as box */
+  }
+}
